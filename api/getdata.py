@@ -10,7 +10,7 @@ import pprint
 from bs4 import BeautifulSoup
 
 # import keys to os.environ - comment out!!
-load_dotenv()
+# load_dotenv()
 
 # CONSTANTS - get keys & set base API URL within Vercel
 C_KEY = os.environ.get('CONSUMER_KEY', '')
