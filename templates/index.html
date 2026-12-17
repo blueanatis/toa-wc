@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+  <title>test website</title>
+</head>
+
+<body>
+
+  <h1>testing page</h1>
+
+  <form id="input-form">
+    <label for="blog">blog:</label>
+    <input type="text" id="blog" name="blog" placeholder="tumblr blog">
+    <label for="tag">tag:</label>
+    <input type="text" id="tag" name="tag" placeholder="tumblr tag">
+    <button id="submit-button" type="submit">submit</button>
+  </form>
+
+  <div>
+    <h3>total wc:</h3>
+    <p id="output-wc"></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Word Count</th>
+          <th>URL</th>
+        </tr>
+      </thead>
+
+      <tbody id="output-posts">
+      </tbody>
+
+    </table>
+  </div>
+
+  <script>
+        document.getElementById('input-form').addEventListener('submit', async function(e) {
+
+          e.preventDefault();
+          const blog = document.getElementById('blog').value;
+          const tag = document.getElementById('tag').value;
+
+          const tbody = document.getElementById('output-posts');
+          tbody.innerHTML = '';
+
+          const wc = document.getElementById('output-wc');
+          wc.textContent = '';
+
+          fetch('/run', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({blog: blog, tag: tag})
+          })
+          .then(response => response.json())
+          .then(data => {
+            document.getElementById('output-wc').textContent = data.wc;
+
+            for (const [k, v] of Object.entries(data.posts)) {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+              <td>${v.wc}</td>
+              <td><a href=${v.url}>${v.url}</a></td>
+            `;
+            tbody.appendChild(row);
+            };
+          })
+
+        });
+    </script>
+
+  <style>
+    #input-form {
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+
+</body>
+
+</html>
