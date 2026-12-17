@@ -4,9 +4,9 @@ import json
 import re
 import math
 from http.server import BaseHTTPRequestHandler
-from dotenv import load_dotenv
+# from dotenv import load_dotenv
 import pytumblr
-import pprint
+# import pprint
 from bs4 import BeautifulSoup
 
 # import keys to os.environ - comment out!!
