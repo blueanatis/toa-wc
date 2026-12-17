@@ -43,9 +43,6 @@ def compile(posts, posts_dict={}):
             "text": raw_txt[0],
             "wc": raw_txt[1]
         }
-
-    with open("output2.json", "w", encoding="utf-8") as file:
-        json.dump(posts_dict, file, indent=4)
     return posts_dict
 
 # FUNCTION - get data for all posts within tag (parse through every 20)
@@ -56,9 +53,6 @@ def get_posts(blog, tag):
 
     # count post count
     post_count = output['total_posts']
-
-    with open("output1.json", "w", encoding="utf-8") as file:
-        json.dump(output, file, indent=4)
 
     # get number of iterations
     iter = math.ceil(post_count / 20)
