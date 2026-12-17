@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, jsonify
-from api.getdata import get_posts, total_wc
+from getdata import get_posts, total_wc
 
 app = Flask(__name__)
 
