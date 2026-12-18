@@ -40,7 +40,7 @@ def compile(posts, posts_dict={}):
         txt = posts[i]['reblog']['comment']
 
         raw_txt = wordcount(txt)
-        truncated_txt = txt[:50].replace('\n', ' ') + '...'
+        truncated_txt = ' '.join(txt[:50].splitlines()) + '...'
 
         posts_dict[i] = {
             'url': posts[i]['post_url'],
