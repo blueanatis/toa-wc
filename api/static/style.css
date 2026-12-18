@@ -46,6 +46,10 @@ h1 {
     margin: 0 0 0 0;
 }
 
+a {
+    color: var(--light-red);
+}
+
 /* page layout */
 .columns {
     display: flex;
@@ -62,6 +66,7 @@ form {
     gap: 1rem;
     padding: 24px;
     border-radius: 8px;
+    align-self: flex-start;
 }
 
 label {

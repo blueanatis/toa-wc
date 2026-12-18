@@ -40,7 +40,7 @@ def compile(posts, posts_dict={}):
         raw_txt = wordcount(posts[i]['reblog']['comment'])
         posts_dict[i] = {
             'url': posts[i]['post_url'],
-            'unedited': posts[i]['reblog']['comment'],
+            'unedited': posts[i]['reblog']['comment'][:25],
             'text': raw_txt[0],
             'wc': raw_txt[1]
         }
