@@ -4,36 +4,58 @@
 
 <head>
   <title>test website</title>
+  <link rel="stylesheet" href="../static/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 
 <body>
 
-  <h1>testing page</h1>
+  <div class="columns">
+      <form id="input-form">
+        <h1>word counter</h1>
+        <div class="form-group">
+          <label for="blog">username</label>
+          <input type="text" id="blog" name="blog">
+        </div>
 
-  <form id="input-form">
-    <label for="blog">blog:</label>
-    <input type="text" id="blog" name="blog" placeholder="tumblr blog">
-    <label for="tag">tag:</label>
-    <input type="text" id="tag" name="tag" placeholder="tumblr tag">
-    <button id="submit-button" type="submit">submit</button>
-  </form>
+        <div class="form-group">
+          <label for="tag">thread tag</label>
+          <input type="text" id="tag" name="tag">
+        </div>
 
-  <div>
-    <h3>total wc:</h3>
-    <p id="output-wc"></p>
+        <div id="button-div">
+          <button id="submit-button" type="submit">count</button>
+        </div>
+      </form>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Word Count</th>
-          <th>URL</th>
-        </tr>
-      </thead>
+    
 
-      <tbody id="output-posts">
-      </tbody>
+    <div id="results-div">
 
-    </table>
+      <div id="wc-div">
+        <p id="output-wc">total word count:</p>
+      </div>
+
+      <table>
+        <colgroup>
+          <col style="width: 50%;">
+          <col style="width: 25%;">
+          <col style="width: 25%;">
+        </colgroup>
+
+        <thead>
+          <tr>
+            <th>Text</th>
+            <th>WC</th>
+            <th>URL</th>
+          </tr>
+        </thead>
+
+        <tbody id="output-posts">
+        </tbody>
+
+      </table>
+    </div>
   </div>
 
   <script>
@@ -58,13 +80,16 @@
           })
           .then(response => response.json())
           .then(data => {
-            document.getElementById('output-wc').textContent = data.wc;
+            document.getElementById('output-wc').textContent = `
+              total word count: ${data.wc}
+            `;
 
             for (const [k, v] of Object.entries(data.posts)) {
             const row = document.createElement('tr');
             row.innerHTML = `
+              <td>${v.unedited}</td>
               <td>${v.wc}</td>
-              <td><a href=${v.url}>${v.url}</a></td>
+              <td><a href=${v.url}>here</a></td>
             `;
             tbody.appendChild(row);
             };
@@ -72,13 +97,6 @@
 
         });
     </script>
-
-  <style>
-    #input-form {
-      display: flex;
-      flex-direction: column;
-    }
-  </style>
 
 </body>
 

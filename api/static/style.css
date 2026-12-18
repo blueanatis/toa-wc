@@ -1,0 +1,152 @@
+/* 
+    pretty much all of my learnings here come from this guy:
+    https://www.youtube.com/watch?v=nuDpLN2dazU 
+*/
+
+/* import fonts */
+@font-face {
+    font-family: outfit;
+    src: url(./fonts/Outfit-VariableFont_wght.ttf);
+    font-weight: 100 900;
+}
+
+@font-face {
+    font-family: forum;
+    src: url(./fonts/Forum-Regular.ttf);
+}
+
+/* define color variables */
+:root {
+    --beige: #EACDC2;
+    --dark-purple: #1A1423;
+    --light-purple: #372549;
+    --dark-red: #774C60;
+    --light-red: #B75D69;
+}
+
+/* override brower defaults */
+input, 
+label, 
+button {
+  font: inherit;
+}
+
+/* body font */
+body {
+    font-family: outfit;
+    font-size: 0.75rem;
+    background-color: var(--dark-purple);
+    color: var(--beige);
+    padding: 24px;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 500;
+    margin: 0 0 0 0;
+}
+
+/* page layout */
+.columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px;
+}
+
+/* left side of page */
+form {
+    display: grid;
+    flex: 0 1 300px;
+    flex-direction: column;
+    background-color: var(--light-purple);
+    gap: 1rem;
+    padding: 24px;
+    border-radius: 8px;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+input {
+    background-color: var(--dark-red);
+    border-radius: 4px;
+    border: 1px solid var(--dark-red);
+    box-sizing: border-box;
+    width: 100%;
+    height: 24px;
+    color: var(--dark-purple);
+}
+
+input:focus {
+    background-color: var(--light-red);
+    border: 3px solid var(--beige);
+    box-sizing: border-box;
+    color: var(--dark-purple);
+}
+
+#button-div {
+    display: flex;
+    justify-content: flex-end;
+}
+
+button {
+    background-color: var(--light-red);
+    border: 1px solid var(--light-red);
+    color: var(--beige);
+    width: 120px;
+    height: 36px;
+    font-size: 1rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    transition: 
+        background-color 0.3s ease-in-out 0s,
+        color 0.3s ease-in-out 0s;
+}
+
+button:hover {
+    background-color: var(--beige);
+    color: var(--dark-purple);
+}
+
+/* right side of page */
+#results-div {
+    flex: 1 1 300px;
+    background-color: var(--light-purple);
+    gap: 1rem;
+    padding: 24px;
+    border-radius: 8px;
+}
+
+#wc-div {
+    background-color: var(--light-red);
+    padding: 4px 24px 4px 24px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    margin: 12px 24px 24px 24px;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-style: hidden;
+    table-layout: fixed;
+}
+
+td, th {
+    border: 1px solid var(--beige);
+    white-space: nowrap;
+}
+
+td {
+    font-weight: 300;
+}
+
+th {
+    font-weight: 500;
+}
