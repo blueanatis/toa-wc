@@ -37,10 +37,14 @@ def get_twenty(blog, tag, offset=0):
 # FUNCTION - compile posts
 def compile(posts, posts_dict={}):
     for i in range(len(posts)):
-        raw_txt = wordcount(posts[i]['reblog']['comment'])
+        txt = posts[i]['reblog']['comment']
+
+        raw_txt = wordcount(txt)
+        truncated_txt = txt[:50].replace('\n', ' ') + '...'
+
         posts_dict[i] = {
             'url': posts[i]['post_url'],
-            'unedited': posts[i]['reblog']['comment'][:25],
+            'unedited': truncated_txt,
             'text': raw_txt[0],
             'wc': raw_txt[1]
         }
