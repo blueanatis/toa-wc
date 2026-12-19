@@ -25,26 +25,28 @@ client = pytumblr.TumblrRestClient(C_KEY, C_SECRET, O_TOKEN, O_SECRET)
 def wordcount(post_txt):
     soup = BeautifulSoup(post_txt, "html.parser")
 
-    clean_txt = soup.get_text(separator=' ', strip=True)
-    clean_txt = re.sub(r'[^\w\s]+', '', clean_txt)
+    txt = soup.get_text(separator=' ', strip=True)
+    clean_txt = re.sub(r'[^\w\s]+', '', txt)
 
-    return clean_txt, len(clean_txt.split())
+    return clean_txt, len(clean_txt.split()), txt
 
 # FUNCTION - get data for 20 posts
 def get_twenty(blog, tag, offset=0):
     return client.posts(blogname=blog, filter='raw', offset=offset, tag=tag)
 
 # FUNCTION - compile posts
-def compile(posts, posts_dict={}):
+def compile(posts, posts_dict=None):
+
+    if posts_dict is None:
+        posts_dict = {}
+
     for i in range(len(posts)):
         txt = posts[i]['reblog']['comment']
-
         raw_txt = wordcount(txt)
-        truncated_txt = ' '.join(txt[:50].splitlines()) + '...'
 
         posts_dict[i] = {
             'url': posts[i]['post_url'],
-            'unedited': truncated_txt,
+            'unedited': raw_txt[2][:70] + '...',
             'text': raw_txt[0],
             'wc': raw_txt[1]
         }

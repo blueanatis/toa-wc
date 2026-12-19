@@ -33,14 +33,14 @@
     <div id="results-div">
 
       <div id="wc-div">
-        <p id="output-wc">total word count:</p>
+        <p id="output-wc">total count:</p>
       </div>
 
       <table>
         <colgroup>
-          <col style="width: 50%;">
-          <col style="width: 25%;">
-          <col style="width: 25%;">
+          <col style="width: 70%;">
+          <col style="width: 15%;">
+          <col style="width: 15%;">
         </colgroup>
 
         <thead>
@@ -80,10 +80,15 @@
           })
           .then(response => response.json())
           .then(data => {
-            document.getElementById('output-wc').textContent = `
-              total word count: ${data.wc}
-            `;
-
+            if (parseInt(`${data.wc}`, 10) === 0) {
+              document.getElementById('output-wc').textContent = 'tag not found!'
+            }
+            else {
+              document.getElementById('output-wc').textContent = `
+                total count: ${data.wc}
+              `;
+            };
+            
             for (const [k, v] of Object.entries(data.posts)) {
             const row = document.createElement('tr');
             row.innerHTML = `
