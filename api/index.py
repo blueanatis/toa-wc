@@ -21,4 +21,4 @@ def run():
     return jsonify({'posts': posts, 'wc': wc})
 
 # if __name__ == "__main__":
-#     app.run(debug=True)
+#    app.run(debug=True)

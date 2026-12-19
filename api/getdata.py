@@ -35,21 +35,30 @@ def get_twenty(blog, tag, offset=0):
     return client.posts(blogname=blog, filter='raw', offset=offset, tag=tag)
 
 # FUNCTION - compile posts
-def compile(posts, posts_dict=None):
+def compile(posts, blog, posts_dict=None):
 
     if posts_dict is None:
-        posts_dict = {}
-
+        posts_dict = []
+    
     for i in range(len(posts)):
-        txt = posts[i]['reblog']['comment']
-        raw_txt = wordcount(txt)
-
-        posts_dict[i] = {
-            'url': posts[i]['post_url'],
-            'unedited': raw_txt[2][:70] + '...',
-            'text': raw_txt[0],
-            'wc': raw_txt[1]
-        }
+    
+        post = posts[i]['trail'][-1]
+    
+        if post['blog']['name'] == blog:
+    
+            txt = post['content_raw']
+            id = post['post']['id']
+            url = blog + '.tumblr.com/' + id
+    
+            raw_txt = wordcount(txt)
+                
+            posts_dict.append({
+                'url': url,
+                'unedited': raw_txt[2][:70] + '...',
+                'text': raw_txt[0],
+                'wc': raw_txt[1]
+            })
+    
     return posts_dict
 
 # FUNCTION - get data for all posts within tag (parse through every 20)
@@ -75,12 +84,12 @@ def get_posts(blog, tag):
         posts.extend(output['posts'])
 
     # compile posts into dict
-    return compile(posts=posts)
+    return compile(posts=posts, blog=blog)
 
 # FUNCTION - sum word count
 def total_wc(posts_dict):
     total = 0
-    for v in posts_dict.values():
+    for v in posts_dict:
         total += v['wc']
 
     return total
