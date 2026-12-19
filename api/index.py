@@ -12,8 +12,8 @@ def index():
 def run():
 
     data = request.get_json()
-    blog = data.get('blog')
-    tag = data.get('tag')
+    blog = data.get('blog').lower()
+    tag = data.get('tag').lower()
 
     posts = get_posts(blog=blog, tag=tag)
     wc = total_wc(posts)
