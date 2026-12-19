@@ -44,16 +44,17 @@ def compile(posts, blog, posts_dict=None):
     
         post = posts[i]['trail'][-1]
     
-        if post['blog']['name'] == blog:
-    
+        if i == 0 and post['blog']['name'] != blog:
+            continue
+        
+        else:
             txt = post['content_raw']
             id = post['post']['id']
-            url = blog + '.tumblr.com/' + id
     
             raw_txt = wordcount(txt)
                 
             posts_dict.append({
-                'url': url,
+                'url': posts[i]['post_url'],
                 'unedited': raw_txt[2][:70] + '...',
                 'text': raw_txt[0],
                 'wc': raw_txt[1]
