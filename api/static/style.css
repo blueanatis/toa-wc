@@ -231,6 +231,18 @@ input[type='text']:focus {
     transition: all 0.3s ease-in-out 0s;
 }
 
+#warning {
+    display: none;
+    font-size: 0.7rem;
+    font-weight: 300;
+    margin-top: -18px;
+    padding-bottom: 12px;
+}
+
+#warning a:hover {
+    color: var(--dark-purple);
+}
+
 #wc-div {
     background-color: var(--light-red);
     color: var(--beige);

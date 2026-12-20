@@ -46,6 +46,7 @@
 
       <div id="wc-div">
         <p id="output-wc">total count:</p>
+        <p id="warning">your wc is close to 400: <a href="https://wordcounter.net/">manually count it here to check before claiming.</a></p>
       </div>
 
       <table>
@@ -106,8 +107,8 @@
               document.getElementById('output-wc').textContent = `
                 total count: ${data.wc}
               `;
-            };
-            
+            }
+
             for (const [k, v] of Object.entries(data.posts)) {
             const row = document.createElement('tr');
             row.innerHTML = `
@@ -117,6 +118,11 @@
             `;
             tbody.appendChild(row);
             };
+          })
+          .then(data => {
+            if ((parseInt(`${data.wc}`, 10)) >= 375 && (parseInt(`${data.wc}`, 10)) <= 425) {
+              document.getElementById('warning').style.display = '';
+            }
           })
 
         });
