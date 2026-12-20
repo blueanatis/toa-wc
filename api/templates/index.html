@@ -49,7 +49,7 @@
         <p id="warning">your wc is close to 400: <a href="https://wordcounter.net/">manually count it here to check before claiming.</a></p>
       </div>
 
-      <table>
+      <table id="posts-div">
         <colgroup>
           <col style="width: 64%;">
           <col style="width: 18%;">
@@ -75,6 +75,7 @@
         document.getElementById('input-form').addEventListener('submit', async function(e) {
 
           e.preventDefault();
+
           const blog = document.getElementById('blog').value;
           const tag = document.getElementById('tag').value;
           const checks = document.querySelectorAll('input[type="checkbox"]:checked')
@@ -86,7 +87,7 @@
           tbody.innerHTML = '';
 
           const wc = document.getElementById('output-wc');
-          wc.textContent = '';
+          wc.textContent = 'processing...';
 
           fetch('/run', {
             method: 'POST',
@@ -98,13 +99,13 @@
           .then(response => response.json())
           .then(data => {
             if (parseInt(`${data.wc}`, 10) === 0) {
-              document.getElementById('output-wc').textContent = 'tag not found!'
+              wc.textContent = 'tag not found!'
             }
             else if (parseInt(`${data.wc}`, 10) === -1) {
-              document.getElementById('output-wc').textContent = 'blog not found!'
+              wc.textContent = 'blog not found!'
             }
             else {
-              document.getElementById('output-wc').textContent = `
+              wc.textContent = `
                 total count: ${data.wc}
               `;
             }
