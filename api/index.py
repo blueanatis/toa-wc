@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, jsonify
-# from getdata import get_posts, total_wc
-from api.getdata import get_posts, total_wc
+# from getdata import get_posts, total_wc, check_blog
+from api.getdata import get_posts, total_wc, check_blog
 
 app = Flask(__name__)
 
@@ -20,9 +20,13 @@ def run():
     indent = 'indent' in post_style
     divider = 'divider' in post_style
 
-    posts = get_posts(blog=blog, tag=tag, legacy=legacy, indent=indent, 
-                      divider=divider)
-    wc = total_wc(posts)
+    if check_blog(blog=blog):
+        posts = get_posts(blog=blog, tag=tag, legacy=legacy, indent=indent, 
+                        divider=divider)
+        wc = total_wc(posts)
+    else:
+        wc = -1
+        posts = []
     
     return jsonify({'posts': posts, 'wc': wc})
 

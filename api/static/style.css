@@ -81,18 +81,21 @@ form {
     text-transform: uppercase;
 }
 
+#checkboxes {
+    display: flex;
+    flex-direction: column;
+    vertical-align: middle;
+}
+
 #checkboxes label {
+    display: block;
     font-weight: 300;
+    line-height: 8px;
+    margin-bottom: 4px;
 }
 
 #checkboxes input {
     margin-right: 8px;
-}
-
-#checkboxes {
-    padding: 0px;
-    margin-top: -4px;
-    margin-bottom: -4px;
 }
 
 input[type='text'] {
@@ -112,12 +115,36 @@ input[type='text']:focus {
     color: var(--dark-purple);
 }
 
+input[type='checkbox'] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background-color: var(--dark-red);
+    border: 1px solid var(--dark-red);
+    border-radius: 2px;
+    transform: translateY(6px);
+    -webkit-transform: translateY(6px);
+    -ms-transform: translateY(6px);
+    box-sizing: border-box;
+    transition: background-color 0.1s ease-in-out 0s,
+}
+
+input[type='checkbox']:hover {
+    background-color: var(--light-red);
+    cursor: pointer;
+}
+
+input[type='checkbox']:checked {
+    background-color: var(--beige);
+}
+
 #button-div {
     display: flex;
     justify-content: flex-end;
 }
 
-button {
+#submit-button {
     background-color: var(--light-red);
     border: 1px solid var(--light-red);
     color: var(--beige);
@@ -131,9 +158,13 @@ button {
         color 0.3s ease-in-out 0s;
 }
 
-button:hover {
+#submit-button:hover {
     background-color: var(--beige);
     color: var(--dark-purple);
+}
+
+#filters {
+    background-color: var(--dark-red);
 }
 
 /* right side of page */

@@ -24,13 +24,9 @@
         </div>
 
         <div id="checkboxes">
-          <label><input type="checkbox" name="filters" value="legacy">my post uses legacy formatting</label>
-        </div>
-        <div id="checkboxes">
-          <label><input type="checkbox" name="filters" value="indent">my post has unnecessary indented text</label>
-        </div>
-        <div id="checkboxes">
-          <label><input type="checkbox" name="filters" value="divider">my post is an ask with a photo divider</label>
+          <label for="filters"><input type="checkbox" name="filters" value="legacy">my thread uses legacy formatting</label>
+          <label for="filters"><input type="checkbox" name="filters" value="indent">my thread has unnecessary indented text</label>
+          <label for="filters"><input type="checkbox" name="filters" value="divider">my thread has an answered ask with a divider</label>
         </div>
 
         <div id="button-div">
@@ -96,6 +92,9 @@
           .then(data => {
             if (parseInt(`${data.wc}`, 10) === 0) {
               document.getElementById('output-wc').textContent = 'tag not found!'
+            }
+            else if (parseInt(`${data.wc}`, 10) === -1) {
+              document.getElementById('output-wc').textContent = 'blog not found!'
             }
             else {
               document.getElementById('output-wc').textContent = `

@@ -21,6 +21,14 @@ O_SECRET = os.environ.get('OAUTH_SECRET', '')
 # authenticate with constants
 client = pytumblr.TumblrRestClient(C_KEY, C_SECRET, O_TOKEN, O_SECRET)
 
+# FUNCTION - check blog
+def check_blog(blog):
+
+    if 'blog' in client.blog_info(blog):
+        return True
+    
+    return False
+
 # FUNCTION - clean text
 def process(txt, legacy=False, indent=False, divider=False):
 
