@@ -68,8 +68,12 @@ def process(txt, legacy=False, indent=False, divider=False):
 
 # FUNCTION - remove punctuation
 def punctuation(clean_txt):
-    clean_txt = clean_txt.replace('—', ' ')
-    clean_txt = clean_txt.replace('…', ' ')
+
+    # special handling for some punc
+    misc_punc = ['—', '…', '...']
+    for punc in misc_punc:
+        clean_txt = clean_txt.replace(punc)
+
     return re.sub(r'[^\w\s]+', '', clean_txt)
 
 # FUNCTION - get wordcount
@@ -84,9 +88,11 @@ def get_twenty(blog, tag, offset=0):
 def compile(posts, blog, legacy=False, indent=False, divider=False, 
             posts_lst=None):
 
+    # initialize list
     if posts_lst is None:
         posts_lst = []
-    
+
+    # iterate through posts & run through other functions
     for i in range(len(posts)):
     
         post = posts[i]['trail'][-1]
