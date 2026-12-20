@@ -21,24 +21,71 @@ O_SECRET = os.environ.get('OAUTH_SECRET', '')
 # authenticate with constants
 client = pytumblr.TumblrRestClient(C_KEY, C_SECRET, O_TOKEN, O_SECRET)
 
-# FUNCTION - get clean text & wordcount from raw text
-def wordcount(post_txt):
-    soup = BeautifulSoup(post_txt, "html.parser")
+# FUNCTION - clean text
+def process(txt, legacy=False, indent=False, divider=False):
 
-    txt = soup.get_text(separator=' ', strip=True)
-    clean_txt = re.sub(r'[^\w\s]+', '', txt)
+    # put text into bs4
+    soup = BeautifulSoup(txt, 'html.parser')
 
-    return clean_txt, len(clean_txt.split()), txt
+    # separator tags
+    seps = ["p", "div", "br", "li", "h1", "h2", "h3"]
+    for sep in soup.find_all(seps):
+        sep.append(' ')
+
+    # remove all blockquotes / indents
+    if legacy or indent:
+        for tag in soup.find_all('blockquote'):
+            tag.decompose()
+
+    # remove title & other user's post
+    if legacy:
+        title = soup.find(re.compile(f'^(header|h[1-6])$'))
+        if title: title.decompose()
+
+        tag = soup.find('a')
+        if tag: tag.decompose()
+
+    # remove everything before photo divider & remove images
+    img = soup.find('img')
+    if img:
+        if divider: 
+            for tags in list(img.find_all_previous(string=True)):
+                tags.decompose()
+        img.decompose()
+
+    # back to normal text processing
+    # remove tags
+    for tag in soup.find_all(class_='tumblelog'):
+       tag.decompose()
+
+    # remove html tags
+    txt = soup.get_text()
+
+    # remove colon if legacy post
+    if legacy and ':' == txt[1]: txt = txt[2:] 
+
+    return txt
+
+# FUNCTION - remove punctuation
+def punctuation(clean_txt):
+    clean_txt = clean_txt.replace('—', ' ')
+    clean_txt = clean_txt.replace('…', ' ')
+    return re.sub(r'[^\w\s]+', '', clean_txt)
+
+# FUNCTION - get wordcount
+def wordcount(clean_txt):
+    return len(clean_txt.split())
 
 # FUNCTION - get data for 20 posts
 def get_twenty(blog, tag, offset=0):
     return client.posts(blogname=blog, filter='raw', offset=offset, tag=tag)
 
 # FUNCTION - compile posts
-def compile(posts, blog, posts_dict=None):
+def compile(posts, blog, legacy=False, indent=False, divider=False, 
+            posts_lst=None):
 
-    if posts_dict is None:
-        posts_dict = []
+    if posts_lst is None:
+        posts_lst = []
     
     for i in range(len(posts)):
     
@@ -48,22 +95,20 @@ def compile(posts, blog, posts_dict=None):
             continue
         
         else:
-            txt = post['content_raw']
-            id = post['post']['id']
-    
-            raw_txt = wordcount(txt)
+            txt = process(post['content_raw'], legacy, indent, divider)
+            clean_txt = punctuation(txt)
                 
-            posts_dict.append({
+            posts_lst.append({
                 'url': posts[i]['post_url'],
-                'unedited': raw_txt[2][:70] + '...',
-                'text': raw_txt[0],
-                'wc': raw_txt[1]
+                'unedited': txt[:70] + '...',
+                'text': clean_txt,
+                'wc': wordcount(clean_txt)
             })
     
-    return posts_dict
+    return posts_lst
 
 # FUNCTION - get data for all posts within tag (parse through every 20)
-def get_posts(blog, tag):
+def get_posts(blog, tag, legacy=False, indent=False, divider=False):
 
     # get first 20 posts & other data
     output = get_twenty(blog, tag)
@@ -85,7 +130,8 @@ def get_posts(blog, tag):
         posts.extend(output['posts'])
 
     # compile posts into dict
-    return compile(posts=posts, blog=blog)
+    return compile(posts=posts, blog=blog, legacy=legacy, indent=indent, 
+                   divider=divider)
 
 # FUNCTION - sum word count
 def total_wc(posts_dict):

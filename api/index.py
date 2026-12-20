@@ -14,11 +14,17 @@ def run():
     data = request.get_json()
     blog = data.get('blog').lower()
     tag = data.get('tag').lower()
+    post_style = data.get('filters', [])
 
-    posts = get_posts(blog=blog, tag=tag)
+    legacy = 'legacy' in post_style
+    indent = 'indent' in post_style
+    divider = 'divider' in post_style
+
+    posts = get_posts(blog=blog, tag=tag, legacy=legacy, indent=indent, 
+                      divider=divider)
     wc = total_wc(posts)
     
     return jsonify({'posts': posts, 'wc': wc})
 
 # if __name__ == "__main__":
-#    app.run(debug=True)
+#     app.run(debug=True)

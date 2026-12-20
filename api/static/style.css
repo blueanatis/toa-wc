@@ -74,14 +74,28 @@ form {
     align-self: flex-start;
 }
 
-label {
+#text-input label {
     display: block;
     margin-bottom: 0.2rem;
     font-weight: 300;
     text-transform: uppercase;
 }
 
-input {
+#checkboxes label {
+    font-weight: 300;
+}
+
+#checkboxes input {
+    margin-right: 8px;
+}
+
+#checkboxes {
+    padding: 0px;
+    margin-top: -4px;
+    margin-bottom: -4px;
+}
+
+input[type='text'] {
     background-color: var(--dark-red);
     border-radius: 4px;
     border: 1px solid var(--dark-red);
@@ -91,7 +105,7 @@ input {
     color: var(--dark-purple);
 }
 
-input:focus {
+input[type='text']:focus {
     background-color: var(--light-red);
     border: 3px solid var(--beige);
     box-sizing: border-box;

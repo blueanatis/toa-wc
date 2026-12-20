@@ -13,14 +13,24 @@
   <div class="columns">
       <form id="input-form">
         <h1>word counter</h1>
-        <div class="form-group">
+        <div id="text-input">
           <label for="blog">username</label>
           <input type="text" id="blog" name="blog">
         </div>
 
-        <div class="form-group">
+        <div id="text-input">
           <label for="tag">thread tag</label>
           <input type="text" id="tag" name="tag">
+        </div>
+
+        <div id="checkboxes">
+          <label><input type="checkbox" name="filters" value="legacy">my post uses legacy formatting</label>
+        </div>
+        <div id="checkboxes">
+          <label><input type="checkbox" name="filters" value="indent">my post has unnecessary indented text</label>
+        </div>
+        <div id="checkboxes">
+          <label><input type="checkbox" name="filters" value="divider">my post is an ask with a photo divider</label>
         </div>
 
         <div id="button-div">
@@ -64,6 +74,10 @@
           e.preventDefault();
           const blog = document.getElementById('blog').value;
           const tag = document.getElementById('tag').value;
+          const checks = document.querySelectorAll('input[type="checkbox"]:checked')
+          const filters = Array.from(checks).map(cb => cb.value);
+
+          console.log(filters)
 
           const tbody = document.getElementById('output-posts');
           tbody.innerHTML = '';
@@ -76,7 +90,7 @@
             headers: {
               'Content-Type': 'application/json'
             },
-            body: JSON.stringify({blog: blog, tag: tag})
+            body: JSON.stringify({blog: blog, tag: tag, filters: filters})
           })
           .then(response => response.json())
           .then(data => {
