@@ -74,6 +74,34 @@ def process(txt, legacy=False, indent=False, divider=False):
 
     return txt
 
+# FUNCTION - get ask from partner's blog
+def get_ask(post):
+
+    # once last post, compile title & body
+    title = post[0]['content_raw']
+    body = post[-1]['content_raw']
+    soup = BeautifulSoup(title + body, 'html.parser')
+
+    # check for first link that appears
+    link = soup.find('a')
+
+    if link:
+
+        # if link exists, parse to get blog & post id
+        url = link.get('href')
+        url_pattern = r'//(.*?)\.tumblr\.com/post/(.*?)/|tumblr\.com/(.*?)/(.*?)/'
+        ask_info = re.search(url_pattern, url)
+
+        ask_blog = ask_info.group(3)
+        ask_id = ask_info.group(4)
+
+        # pull up post
+        output = client.posts(blogname=ask_blog, filter='raw', id=ask_id)
+
+        return output
+
+    return None
+
 # FUNCTION - remove punctuation
 def punctuation(clean_txt):
 
@@ -92,9 +120,23 @@ def wordcount(clean_txt):
 def get_twenty(blog, tag, offset=0):
     return client.posts(blogname=blog, filter='raw', offset=offset, tag=tag)
 
+# FUNCTION - add posts to posts_lst
+def add_posts(lst, content, url_src, legacy=False, indent=False, divider=False):
+    txt = process(content, legacy, indent, divider)
+    clean_txt = punctuation(txt)
+                    
+    lst.append({
+        'url': url_src,
+        'unedited': txt[:100] + '...',
+        'text': clean_txt,
+        'wc': wordcount(clean_txt)
+    })
+
+    return lst
+
 # FUNCTION - compile posts
 def compile(posts, blog, legacy=False, indent=False, divider=False, 
-            posts_lst=None):
+            starting_ask=False, posts_lst=None):
 
     # initialize list
     if posts_lst is None:
@@ -104,25 +146,34 @@ def compile(posts, blog, legacy=False, indent=False, divider=False,
     for i in range(len(posts)):
     
         post = posts[i]['trail'][-1]
-    
+
+        # handling reblog of last post
         if i == 0 and post['blog']['name'] != blog:
             continue
         
         else:
-            txt = process(post['content_raw'], legacy, indent, divider)
-            clean_txt = punctuation(txt)
-                
-            posts_lst.append({
-                'url': posts[i]['post_url'],
-                'unedited': txt[:70] + '...',
-                'text': clean_txt,
-                'wc': wordcount(clean_txt)
-            })
+            posts_lst = add_posts(posts_lst, post['content_raw'], posts[i]['post_url'],
+                                  legacy, indent, divider)
+
+            # check to get ask info if applicable
+            if starting_ask and i == len(posts) - 1:
+                ask_output = get_ask(posts[i]['trail'])
+
+                if ask_output is None:
+                    content = posts[i]
+                    url = posts[i]['parent_post_url']
+                else:
+                    content = ask_output['posts'][0]
+                    url = ask_output['posts'][0]['post_url']
+
+                posts_lst = add_posts(posts_lst, content['question'], url, 
+                                      legacy, indent, divider)
     
     return posts_lst
 
 # FUNCTION - get data for all posts within tag (parse through every 20)
-def get_posts(blog, tag, legacy=False, indent=False, divider=False):
+def get_posts(blog, tag, legacy=False, indent=False, divider=False,
+              starting_ask=False):
 
     # get first 20 posts & other data
     output = get_twenty(blog, tag)
@@ -145,7 +196,7 @@ def get_posts(blog, tag, legacy=False, indent=False, divider=False):
 
     # compile posts into dict
     return compile(posts=posts, blog=blog, legacy=legacy, indent=indent, 
-                   divider=divider)
+                   divider=divider, starting_ask=starting_ask)
 
 # FUNCTION - sum word count
 def total_wc(posts_dict):

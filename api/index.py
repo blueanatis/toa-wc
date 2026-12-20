@@ -19,10 +19,11 @@ def run():
     legacy = 'legacy' in post_style
     indent = 'indent' in post_style
     divider = 'divider' in post_style
+    starting_ask = 'ask' in post_style
 
     if check_blog(blog=blog):
         posts = get_posts(blog=blog, tag=tag, legacy=legacy, indent=indent, 
-                        divider=divider)
+                        divider=divider, starting_ask=starting_ask)
         wc = total_wc(posts)
     else:
         wc = -1
