@@ -10,6 +10,11 @@
 
 <body>
 
+  <div id="ld-toggle">
+    <input type="checkbox" id="toggle-mode" name="mode">
+    <label for="mode" class="ld" aria-label="light / dark mode"></label>
+  </div>
+
   <div class="columns">
       <form id="input-form">
         <h1>word counter</h1>
@@ -26,7 +31,7 @@
         <div id="checkboxes">
           <label for="filters"><input type="checkbox" name="filters" value="legacy">thread uses legacy formatting</label>
           <label for="filters"><input type="checkbox" name="filters" value="indent">thread has unnecessary indented text</label>
-          <label for="filters"><input type="checkbox" name="filters" value="divider">thread starts with an answered ask with a divider</label>
+          <label for="filters"><input type="checkbox" name="filters" value="divider">thread starts with an ask & photo divider</label>
           <label for="filters"><input type="checkbox" name="filters" value="ask">thread starts with an ask i sent</label>
         </div>
 
@@ -45,9 +50,9 @@
 
       <table>
         <colgroup>
-          <col style="width: 70%;">
-          <col style="width: 15%;">
-          <col style="width: 15%;">
+          <col style="width: 64%;">
+          <col style="width: 18%;">
+          <col style="width: 18%;">
         </colgroup>
 
         <thead>
