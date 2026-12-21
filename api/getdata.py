@@ -134,6 +134,19 @@ def add_posts(lst, content, url_src, legacy=False, indent=False, divider=False):
 
     return lst
 
+# FUNCTION - clear duplicates
+def clear_duplicates(lst):
+    checked = set()
+    output_lst = []
+
+    for dict in lst:
+        item = tuple(sorted(dict.items()))
+        if item not in checked:
+            checked.add(item)
+            output_lst.append(dict)
+
+    return output_lst
+
 # FUNCTION - compile posts
 def compile(posts, blog, legacy=False, indent=False, divider=False, 
             starting_ask=False, posts_lst=None):
@@ -161,13 +174,18 @@ def compile(posts, blog, legacy=False, indent=False, divider=False,
 
                 if ask_output is None:
                     content = posts[i]
-                    url = posts[i]['parent_post_url']
+                    url = content['parent_post_url']
                 else:
                     content = ask_output['posts'][0]
-                    url = ask_output['posts'][0]['post_url']
+                    url = content['post_url']
 
-                posts_lst = add_posts(posts_lst, content['question'], url, 
+                src = 'question' if content['asking_name'] == blog else 'answer'
+
+                posts_lst = add_posts(posts_lst, content[src], url, 
                                       legacy, indent, divider)
+
+    # clear duplicates, if existing
+    posts_lst = clear_duplicates(posts_lst)
     
     return posts_lst
 
