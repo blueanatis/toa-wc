@@ -106,7 +106,7 @@ def get_ask(post):
 def punctuation(clean_txt):
 
     # special handling for some punc
-    misc_punc = ['—', '…', '...', '. . .']
+    misc_punc = ['—', '…', '...', '.', '⠀']
     for punc in misc_punc:
         clean_txt = clean_txt.replace(punc, ' ')
 
