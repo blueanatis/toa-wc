@@ -29,10 +29,10 @@
         </div>
 
         <div id="checkboxes">
-          <label for="filters"><input type="checkbox" name="filters" value="legacy">thread uses legacy formatting</label>
-          <label for="filters"><input type="checkbox" name="filters" value="indent">thread has unnecessary indented text</label>
-          <label for="filters"><input type="checkbox" name="filters" value="divider">first post contains a photo divider</label>
           <label for="filters"><input type="checkbox" name="filters" value="ask">first interaction is an ask</label>
+          <label for="filters"><input type="checkbox" name="filters" value="divider">first post contains a photo divider</label>
+          <label for="filters"><input type="checkbox" name="filters" value="indent">thread has unnecessary indented text</label>
+          <label for="filters"><input type="checkbox" name="filters" value="legacy">thread uses legacy formatting</label>
         </div>
 
         <div id="button-div">
@@ -115,7 +115,7 @@
             row.innerHTML = `
               <td>${v.unedited}</td>
               <td>${v.wc}</td>
-              <td><a href=${v.url}>here</a></td>
+              <td><a href=${v.url} target="_blank" rel="noopener noreferrer">here</a></td>
             `;
             tbody.appendChild(row);
             };
