@@ -20,10 +20,12 @@ def run():
     indent = 'indent' in post_style
     divider = 'divider' in post_style
     starting_ask = 'ask' in post_style
+    last_post = 'last-post' in post_style
 
     if check_blog(blog=blog):
         posts = get_posts(blog=blog, tag=tag, legacy=legacy, indent=indent, 
-                        divider=divider, starting_ask=starting_ask)
+                        divider=divider, starting_ask=starting_ask,
+                        last_post=last_post)
         wc = total_wc(posts)
     else:
         wc = -1

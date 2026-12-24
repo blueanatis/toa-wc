@@ -149,7 +149,7 @@ def clear_duplicates(lst):
 
 # FUNCTION - compile posts
 def compile(posts, blog, legacy=False, indent=False, divider=False, 
-            starting_ask=False, posts_lst=None):
+            starting_ask=False, last_post=False, posts_lst=None):
 
     # initialize list
     if posts_lst is None:
@@ -161,7 +161,7 @@ def compile(posts, blog, legacy=False, indent=False, divider=False,
         post = posts[i]['trail'][-1]
 
         # handling reblog of last post
-        if i == 0 and post['blog']['name'] != blog:
+        if i == 0 and last_post:
             continue
         
         else:
@@ -191,7 +191,7 @@ def compile(posts, blog, legacy=False, indent=False, divider=False,
 
 # FUNCTION - get data for all posts within tag (parse through every 20)
 def get_posts(blog, tag, legacy=False, indent=False, divider=False,
-              starting_ask=False):
+              starting_ask=False, last_post=False):
 
     # get first 20 posts & other data
     output = get_twenty(blog, tag)
@@ -214,7 +214,8 @@ def get_posts(blog, tag, legacy=False, indent=False, divider=False,
 
     # compile posts into dict
     return compile(posts=posts, blog=blog, legacy=legacy, indent=indent, 
-                   divider=divider, starting_ask=starting_ask)
+                   divider=divider, starting_ask=starting_ask,
+                   last_post=last_post)
 
 # FUNCTION - sum word count
 def total_wc(posts_dict):
