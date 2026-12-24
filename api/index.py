@@ -1,6 +1,8 @@
 from flask import Flask, render_template, request, jsonify
-# from getdata import get_posts, total_wc, check_blog
-from api.getdata import get_posts, total_wc, check_blog
+# from getdata import get_posts, check_blog
+# from txtprocessing import tag_clean, total_wc
+from api.getdata import get_posts, check_blog
+from api.txtprocessing import tag_clean, total_wc
 
 app = Flask(__name__)
 
@@ -13,7 +15,7 @@ def run():
 
     data = request.get_json()
     blog = data.get('blog').lower()
-    tag = data.get('tag').lower()
+    tag = tag_clean(data.get('tag'))
     post_style = data.get('filters', [])
 
     legacy = 'legacy' in post_style

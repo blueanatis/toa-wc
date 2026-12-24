@@ -1,13 +1,12 @@
 # imports
 import os
-import json
 import re
 import math
-from http.server import BaseHTTPRequestHandler
 # from dotenv import load_dotenv
 import pytumblr
-# import pprint
 from bs4 import BeautifulSoup
+# from txtprocessing import process, punctuation, wordcount, clear_duplicates
+from api.txtprocessing import process, punctuation, wordcount, clear_duplicates
 
 # import keys to os.environ - comment out!!
 # load_dotenv()
@@ -28,51 +27,6 @@ def check_blog(blog):
         return True
     
     return False
-
-# FUNCTION - clean text
-def process(txt, legacy=False, indent=False, divider=False):
-
-    # put text into bs4
-    soup = BeautifulSoup(txt, 'html.parser')
-
-    # separator tags
-    seps = ["p", "div", "br", "li", "h1", "h2", "h3"]
-    for sep in soup.find_all(seps):
-        sep.append(' ')
-
-    # remove all blockquotes / indents
-    if legacy or indent:
-        for tag in soup.find_all('blockquote'):
-            tag.decompose()
-
-    # remove title & other user's post
-    if legacy:
-        title = soup.find(re.compile(f'^(header|h[1-6])$'))
-        if title: title.decompose()
-
-        tag = soup.find('a')
-        if tag: tag.decompose()
-
-    # remove everything before photo divider & remove images
-    img = soup.find('img')
-    if img:
-        if divider: 
-            for tags in list(img.find_all_previous(string=True)):
-                tags.decompose()
-        img.decompose()
-
-    # back to normal text processing
-    # remove tags
-    for tag in soup.find_all(class_='tumblelog'):
-       tag.decompose()
-
-    # remove html tags
-    txt = soup.get_text()
-
-    # remove colon if legacy post
-    if legacy and ':' == txt[1]: txt = txt[2:] 
-
-    return txt
 
 # FUNCTION - get ask from partner's blog
 def get_ask(post):
@@ -102,20 +56,6 @@ def get_ask(post):
 
     return None
 
-# FUNCTION - remove punctuation
-def punctuation(clean_txt):
-
-    # special handling for some punc
-    misc_punc = ['—', '…', '...', '.', '⠀']
-    for punc in misc_punc:
-        clean_txt = clean_txt.replace(punc, ' ')
-
-    return re.sub(r'[^\w\s]+', '', clean_txt)
-
-# FUNCTION - get wordcount
-def wordcount(clean_txt):
-    return len(clean_txt.split())
-
 # FUNCTION - get data for 20 posts
 def get_twenty(blog, tag, offset=0):
     return client.posts(blogname=blog, filter='raw', offset=offset, tag=tag)
@@ -133,19 +73,6 @@ def add_posts(lst, content, url_src, legacy=False, indent=False, divider=False):
     })
 
     return lst
-
-# FUNCTION - clear duplicates
-def clear_duplicates(lst):
-    checked = set()
-    output_lst = []
-
-    for dict in lst:
-        item = tuple(sorted(dict.items()))
-        if item not in checked:
-            checked.add(item)
-            output_lst.append(dict)
-
-    return output_lst
 
 # FUNCTION - compile posts
 def compile(posts, blog, legacy=False, indent=False, divider=False, 
@@ -216,12 +143,3 @@ def get_posts(blog, tag, legacy=False, indent=False, divider=False,
     return compile(posts=posts, blog=blog, legacy=legacy, indent=indent, 
                    divider=divider, starting_ask=starting_ask,
                    last_post=last_post)
-
-# FUNCTION - sum word count
-def total_wc(posts_dict):
-    total = 0
-    for v in posts_dict:
-        total += v['wc']
-
-    return total
-        

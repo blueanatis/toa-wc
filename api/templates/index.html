@@ -16,38 +16,50 @@
   </div>
 
   <div class="columns">
-      <form id="input-form">
-        <h1>word counter</h1>
-        <div id="text-input">
-          <label for="blog">username</label>
-          <input type="text" id="blog" name="blog">
-        </div>
+    <form id="input-form">
+      <h1>word counter</h1>
+      <div id="text-input">
+        <label for="blog">username</label>
+        <input type="text" id="blog" name="blog">
+      </div>
 
-        <div id="text-input">
-          <label for="tag">thread tag</label>
-          <input type="text" id="tag" name="tag">
-        </div>
+      <div id="text-input">
+        <label for="tag">thread tag</label>
+        <input type="text" id="tag" name="tag">
+      </div>
 
-        <div id="checkboxes">
-          <label for="filters"><input type="checkbox" name="filters" value="last-post">last reblog of thread is my partner's closer</label>
-          <label for="filters"><input type="checkbox" name="filters" value="ask">first interaction is an ask</label>
-          <label for="filters"><input type="checkbox" name="filters" value="divider">first post contains a photo divider</label>
-          <label for="filters"><input type="checkbox" name="filters" value="indent">thread has unnecessary indented text</label>
-          <label for="filters"><input type="checkbox" name="filters" value="legacy">thread uses legacy formatting</label>
+      <button type="button" class="accordion" aria-pressed="false">
+        <div>
+          Additional Options
         </div>
-
-        <div id="button-div">
-          <button id="submit-button" type="submit">count</button>
+        <div id="accordion-open">
+          +
         </div>
-      </form>
+      </button>
+      <div id="checkboxes">
+        <label for="filters"><input type="checkbox" name="filters" value="last-post">last reblog of thread is my
+          partner's closer</label>
+        <label for="filters"><input type="checkbox" name="filters" value="ask">first interaction is an ask</label>
+        <label for="filters"><input type="checkbox" name="filters" value="divider">first post contains a photo
+          divider</label>
+        <label for="filters"><input type="checkbox" name="filters" value="indent">thread has unnecessary indented
+          text</label>
+        <label for="filters"><input type="checkbox" name="filters" value="legacy">thread uses legacy formatting</label>
+      </div>
 
-    
+      <div id="button-div">
+        <button id="submit-button" type="submit">count</button>
+      </div>
+    </form>
+
+
 
     <div id="results-div">
 
       <div id="wc-div">
         <p id="output-wc">total count:</p>
-        <p id="warning">your wc is close to 400: <a href="https://wordcounter.net/">manually count it here to check before claiming.</a></p>
+        <p id="warning">your wc is close to 400: <a href="https://wordcounter.net/">manually count it here to check
+            before claiming.</a></p>
       </div>
 
       <table id="posts-div">
@@ -73,50 +85,50 @@
   </div>
 
   <script>
-        document.getElementById('input-form').addEventListener('submit', async function(e) {
+    document.getElementById('input-form').addEventListener('submit', async function (e) {
 
-          e.preventDefault();
+      e.preventDefault();
 
-          const blog = document.getElementById('blog').value;
-          const tag = document.getElementById('tag').value;
-          const checks = document.querySelectorAll('input[type="checkbox"]:checked')
-          const filters = Array.from(checks).map(cb => cb.value);
+      const blog = document.getElementById('blog').value;
+      const tag = document.getElementById('tag').value;
+      const checks = document.querySelectorAll('input[type="checkbox"]:checked')
+      const filters = Array.from(checks).map(cb => cb.value);
 
-          const warning = document.getElementById('warning');
-          warning.classList.remove = 'hidden';
+      const warning = document.getElementById('warning');
+      warning.classList.remove = 'hidden';
 
-          const tbody = document.getElementById('output-posts');
-          tbody.innerHTML = '';
+      const tbody = document.getElementById('output-posts');
+      tbody.innerHTML = '';
 
-          const wc = document.getElementById('output-wc');
-          wc.textContent = 'processing...';
+      const wc = document.getElementById('output-wc');
+      wc.textContent = 'processing...';
 
-          fetch('/run', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({blog: blog, tag: tag, filters: filters})
-          })
-          .then(response => response.json())
-          .then(data => {
-            if (parseInt(`${data.wc}`, 10) === 0) {
-              wc.textContent = 'tag not found!'
-            }
-            else if (parseInt(`${data.wc}`, 10) === -1) {
-              wc.textContent = 'blog not found!'
-            }
-            else {
-              wc.textContent = `
+      fetch('/run', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ blog: blog, tag: tag, filters: filters })
+      })
+        .then(response => response.json())
+        .then(data => {
+          if (parseInt(`${data.wc}`, 10) === 0) {
+            wc.textContent = 'tag not found!'
+          }
+          else if (parseInt(`${data.wc}`, 10) === -1) {
+            wc.textContent = 'blog not found!'
+          }
+          else {
+            wc.textContent = `
                 total count: ${data.wc}
               `;
-            }
+          }
 
-            if ((parseInt(`${data.wc}`, 10)) >= 375 && (parseInt(`${data.wc}`, 10)) <= 425) {
-              warning.classList.add = 'hidden';
-            }
+          if ((parseInt(`${data.wc}`, 10)) >= 375 && (parseInt(`${data.wc}`, 10)) <= 425) {
+            warning.classList.add = 'hidden';
+          }
 
-            for (const [k, v] of Object.entries(data.posts)) {
+          for (const [k, v] of Object.entries(data.posts)) {
             const row = document.createElement('tr');
             row.innerHTML = `
               <td>${v.unedited}</td>
@@ -124,11 +136,35 @@
               <td><a href=${v.url} target="_blank" rel="noopener noreferrer">here</a></td>
             `;
             tbody.appendChild(row);
-            };
-          })
+          };
+        })
 
-        });
-    </script>
+    });
+  </script>
+
+  <script>
+    const acc = document.querySelector(".accordion");
+    const openclose = document.getElementById("accordion-open");
+    const panel = document.getElementById("checkboxes");
+
+    acc.addEventListener("click", function () {
+      if (panel.style.maxHeight) {
+        panel.style.maxHeight = null;
+        panel.style.paddingTop = null;
+        panel.style.paddingBottom = null;
+        openclose.textContent = "+";
+      } else {
+        panel.style.maxHeight = panel.scrollHeight + "px";
+        panel.style.paddingTop = "12px";
+        panel.style.paddingBottom = "12px";
+        openclose.textContent = "-";
+      }
+
+      const Pressed = acc.getAttribute("aria-pressed") === "true";
+      acc.setAttribute("aria-pressed", String(!Pressed));
+
+    });
+  </script>
 
 </body>
 
