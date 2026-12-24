@@ -82,7 +82,8 @@
           const checks = document.querySelectorAll('input[type="checkbox"]:checked')
           const filters = Array.from(checks).map(cb => cb.value);
 
-          console.log(filters)
+          const warning = document.getElementById('warning');
+          warning.classList.add = 'hidden';
 
           const tbody = document.getElementById('output-posts');
           tbody.innerHTML = '';
@@ -111,6 +112,10 @@
               `;
             }
 
+            if ((parseInt(`${data.wc}`, 10)) >= 375 && (parseInt(`${data.wc}`, 10)) <= 425) {
+              warning.classList.remove = 'hidden';
+            }
+
             for (const [k, v] of Object.entries(data.posts)) {
             const row = document.createElement('tr');
             row.innerHTML = `
@@ -119,10 +124,6 @@
               <td><a href=${v.url} target="_blank" rel="noopener noreferrer">here</a></td>
             `;
             tbody.appendChild(row);
-            }
-            
-            if ((parseInt(`${data.wc}`, 10)) >= 375 && (parseInt(`${data.wc}`, 10)) <= 425) {
-              document.getElementById('warning').style.display = '';
             };
           })
 
