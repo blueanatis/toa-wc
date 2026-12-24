@@ -119,12 +119,11 @@
               <td><a href=${v.url} target="_blank" rel="noopener noreferrer">here</a></td>
             `;
             tbody.appendChild(row);
-            };
-          })
-          .then(data => {
+            }
+            
             if ((parseInt(`${data.wc}`, 10)) >= 375 && (parseInt(`${data.wc}`, 10)) <= 425) {
               document.getElementById('warning').style.display = '';
-            }
+            };
           })
 
         });
