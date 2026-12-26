@@ -156,7 +156,7 @@ form {
     justify-content: space-between;
     align-items: center;
     z-index: 1000;
-    border-radius: 4px;
+    border-radius: 4px 4px 4px 4px;
     width: 100%;
     color: light-dark(var(--dark-purple), var(--beige));
     background-color: transparent;
@@ -169,8 +169,14 @@ form {
     transition: all 0.2s ease-in-out 0s;
 }
 
+#accordion-open {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-top: -2px;
+}
+
 .accordion:hover,
-.accordion[aria-pressed="true"]:hover {
+.accordion.active:hover {
     background-color: var(--light-red);
     border: 1px solid var(--light-red);
     box-sizing: border-box;
@@ -178,7 +184,8 @@ form {
     cursor: pointer;
 }
 
-.accordion[aria-pressed="true"] {
+.accordion.active {
+    border-radius: 4px 4px 0px 0px;
     background-color: light-dark(var(--light-purple), var(--dark-red));
     border: 1px solid light-dark(var(--light-purple), var(--dark-red));
     color: light-dark(var(--beige), var(--dark-purple));
@@ -191,9 +198,9 @@ form {
     vertical-align: middle;
     background-color: color-mix(in srgb, light-dark(var(--dark-red), var(--dark-purple)) 50%, transparent);
     max-height: 0px;
-    border-radius: 4px;
+    border-radius: 0px 0px 4px 4px;
     overflow: hidden;
-    margin-top: -24px;
+    margin-top: -18px;
     padding-top: 0px;
     padding-bottom: 0px;
     padding-left: 8px;
@@ -203,15 +210,67 @@ form {
         padding 0.5s ease-in-out;
 }
 
-#checkboxes label {
-    display: block;
-    font-weight: 300;
-    line-height: 8px;
+.filter-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 8px;
+    margin-top: 4px;
     margin-bottom: 4px;
 }
 
-#checkboxes input {
-    margin-right: 8px;
+.filter-row input {
+    flex-shrink: 0;
+}
+
+.filter-row label {
+    font-weight: 300;
+}
+
+.accordion-in {
+    background-color: transparent;
+    border: 0px;
+    padding: 0px;
+    color: light-dark(var(--dark-purple), var(--beige));
+    font-size: 1rem;
+    font-weight: 400;
+    margin-left: auto;
+    margin-right: 4px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    transition: all 0.3s ease-in-out;
+    cursor: default;
+}
+
+.accordion-in:hover,
+.accordion-in.active {
+    color: var(--light-red);
+    cursor: pointer;
+}
+
+.accordion-in.active.hover {
+    color: light-dark(var(--dark-purple), var(--beige));
+    cursor: pointer;
+}
+
+.more-info {
+    flex-basis: 100%;
+    max-height: 0px;
+    overflow: hidden;
+    padding: 0px;
+    padding-left: 27px;
+    font-weight: 200;
+    color: color-mix(in srgb, light-dark(var(--dark-purple), var(--beige)) 70%, transparent);
+    transition: all 0.3s ease-in-out;
+}
+
+.more-info a {
+    color: color-mix(in srgb, light-dark(var(--dark-purple), var(--beige)) 80%, transparent);
+    transition: all 0.3s ease-in-out;
+}
+
+.more-info a:hover {
+    color: var(--light-red);
 }
 
 input[type='text'] {
@@ -239,9 +298,6 @@ input[type='text']:focus {
     background-color: light-dark(var(--light-purple), var(--dark-red));
     border: 2px solid light-dark(var(--light-purple), var(--dark-red));
     border-radius: 2px;
-    transform: translateY(6px);
-    -webkit-transform: translateY(6px);
-    -ms-transform: translateY(6px);
     box-sizing: border-box;
     transition: all 0.3s ease-in-out 0s;
 }

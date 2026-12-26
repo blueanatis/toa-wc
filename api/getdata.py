@@ -1,5 +1,6 @@
 # imports
 import os
+import json
 import re
 import math
 # from dotenv import load_dotenv
@@ -36,6 +37,10 @@ def get_ask(post):
     body = post[-1]['content_raw']
     soup = BeautifulSoup(title + body, 'html.parser')
 
+    # remove tags here so it isn't registered as link
+    for tag in soup.find_all(class_='tumblelog'):
+        tag.decompose()
+
     # check for first link that appears
     link = soup.find('a')
 
@@ -52,7 +57,7 @@ def get_ask(post):
         # pull up post
         output = client.posts(blogname=ask_blog, filter='raw', id=ask_id)
 
-        if 'asking_name' in output['posts'][0]:
+        if 'asking_name' in output:
             return output
 
     return None
@@ -62,8 +67,9 @@ def get_twenty(blog, tag, offset=0):
     return client.posts(blogname=blog, filter='raw', offset=offset, tag=tag)
 
 # FUNCTION - add posts to posts_lst
-def add_posts(lst, content, url_src, legacy=False, indent=False, divider=False):
-    txt = process(content, legacy, indent, divider)
+def add_posts(lst, content, url_src, legacy=False, indent=False, divider=False,
+              cut_after=True):
+    txt = process(content, legacy, indent, divider, cut_after)
     clean_txt = punctuation(txt)
                     
     lst.append({
@@ -93,24 +99,37 @@ def compile(posts, blog, legacy=False, indent=False, divider=False,
             continue
         
         else:
-            posts_lst = add_posts(posts_lst, post['content_raw'], posts[i]['post_url'],
-                                  legacy, indent, divider)
+            posts_lst = add_posts(posts_lst, post['content_raw'], 
+                                  posts[i]['post_url'], legacy, indent, divider)
 
             # check to get ask info if applicable
             if starting_ask and i == len(posts) - 1:
-                ask_output = get_ask(posts[i]['trail'])
+                post = get_ask(posts[i]['trail'])
 
-                if ask_output is None:
+                if post is None:
                     content = posts[i]
                     url = content['parent_post_url']
                 else:
-                    content = ask_output['posts'][0]
+                    content = post['posts'][0]
                     url = content['post_url']
 
                 src = 'question' if content['asking_name'] == blog else 'answer'
 
                 posts_lst = add_posts(posts_lst, content[src], url, 
                                       legacy, indent, divider)
+
+            # handle photo dividers
+            if divider and i == len(posts) - 1:
+
+                post = posts[i]['trail'][0]
+
+                if post['blog']['name'] != blog:
+                    content = post['content_raw']
+                    url = posts[i]['parent_post_url']
+                    cut_after = False
+
+                    posts_lst = add_posts(posts_lst, content, url, 
+                                        legacy, indent, divider, cut_after)
 
     # clear duplicates, if existing
     posts_lst = clear_duplicates(posts_lst)
@@ -139,6 +158,9 @@ def get_posts(blog, tag, legacy=False, indent=False, divider=False,
             output = get_twenty(blog, tag, offset=offset)
 
         posts.extend(output['posts'])
+
+    with open('test.json', 'w') as f:
+        json.dump(posts, f, indent=4)
 
     # compile posts into dict
     return compile(posts=posts, blog=blog, legacy=legacy, indent=indent, 

@@ -37,11 +37,38 @@
         </div>
       </button>
       <div id="checkboxes">
-        <label for="filters"><input type="checkbox" name="filters" value="last-post">last reblog is my partner's closing post</label>
-        <label for="filters"><input type="checkbox" name="filters" value="ask">first interaction is an ask</label>
-        <label for="filters"><input type="checkbox" name="filters" value="divider">first post contains a photo divider</label>
-        <label for="filters"><input type="checkbox" name="filters" value="indent">thread has blockquote text</label>
-        <label for="filters"><input type="checkbox" name="filters" value="legacy">thread uses legacy formatting</label>
+        <div class="filter-row">
+          <input type="checkbox" name="filters" value="last-post">
+          <label for="filters">last reblog is my partner's closing post</label>
+        </div>
+        <div class="filter-row">
+          <input type="checkbox" name="filters" value="ask">
+          <label for="filters">first interaction is an ask</label>
+          <button type="button" class="accordion-in">( ? )</button>
+          <div class="more-info">
+            check if first interaction is a default tumblr ask (<a href="https://www.tumblr.com/stormofembla/834395824294346752/staying-in-summer-wing-too-long-and-without-proper" target="_blank" rel="noopener noreferrer">example</a>) OR if title / first post contains link to a parent ask (<a href="https://www.tumblr.com/stormofembla/817708024457297921/what-it-spills-out-before-he-even-has-a?source=share" target="_blank" rel="noopener noreferrer">example</a>).
+          </div>
+        </div>
+        <div class="filter-row">
+          <input type="checkbox" name="filters" value="divider">
+          <label for="filters">first post contains a photo divider</label>
+          <button type="button" class="accordion-in">( ? )</button>
+          <div class="more-info">
+            check if first interaction is an answered ask moved to a separate post with a photo divider (<a href="https://www.tumblr.com/hypoteinein/834957797927075840/fe18-spoilers-purifyingflash-sent-peter" target="_blank" rel="noopener noreferrer">example</a>).
+          </div>
+        </div>
+        <div class="filter-row">
+          <input type="checkbox" name="filters" value="indent">
+          <label for="filters">thread has blockquote text</label>
+          <button type="button" class="accordion-in">( ? )</button>
+          <div class="more-info">
+            check if there is blockquoted text containing stat blocks, game results, etc. that should NOT be counted (<a href="https://www.tumblr.com/stormofembla/793396632707284992/a-dragon-mangled-and-rotting-flying-up-and?source=share" target="_blank" rel="noopener noreferrer">example</a>).
+          </div>
+        </div>
+        <div class="filter-row">
+          <input type="checkbox" name="filters" value="legacy">
+          <label for="filters">thread uses legacy formatting</label>
+        </div>
       </div>
 
       <div id="button-div">
@@ -140,20 +167,25 @@
   </script>
 
   <script>
+    
+    /* main accordion */
     const acc = document.querySelector(".accordion");
     const openclose = document.getElementById("accordion-open");
-    const panel = document.getElementById("checkboxes");
+    const cbPanel = document.getElementById("checkboxes");
 
     acc.addEventListener("click", function () {
-      if (panel.style.maxHeight) {
-        panel.style.maxHeight = null;
-        panel.style.paddingTop = null;
-        panel.style.paddingBottom = null;
+
+      acc.classList.toggle("active");
+
+      if (cbPanel.style.maxHeight) {
+        cbPanel.style.maxHeight = null;
+        cbPanel.style.paddingTop = null;
+        cbPanel.style.paddingBottom = null;
         openclose.textContent = "+";
       } else {
-        panel.style.maxHeight = panel.scrollHeight + "px";
-        panel.style.paddingTop = "12px";
-        panel.style.paddingBottom = "12px";
+        cbPanel.style.maxHeight = cbPanel.scrollHeight + "px";
+        cbPanel.style.paddingTop = "12px";
+        cbPanel.style.paddingBottom = "12px";
         openclose.textContent = "-";
       }
 
@@ -161,6 +193,23 @@
       acc.setAttribute("aria-pressed", String(!Pressed));
 
     });
+
+    /* mini checkbox accordions */
+    var miniAcc = document.getElementsByClassName("accordion-in");
+    var i;
+
+    for (i = 0; i < miniAcc.length; i++) {
+      miniAcc[i].addEventListener("click", function() {
+        this.classList.toggle("active");
+        var panel = this.nextElementSibling;
+        if (panel.style.maxHeight) {
+          panel.style.maxHeight = null;
+        } else {
+          panel.style.maxHeight = panel.scrollHeight + "px";
+          cbPanel.style.maxHeight = (cbPanel.scrollHeight + panel.scrollHeight) + "px";
+        }
+      });
+    }
   </script>
 
 </body>

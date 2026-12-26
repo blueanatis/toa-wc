@@ -17,7 +17,7 @@ def tag_clean(tag):
     return tag
 
 # FUNCTION - clean text
-def process(txt, legacy=False, indent=False, divider=False):
+def process(txt, legacy=False, indent=False, divider=False, cut_after=True):
 
     # put text into bs4
     soup = BeautifulSoup(txt, 'html.parser')
@@ -42,9 +42,12 @@ def process(txt, legacy=False, indent=False, divider=False):
 
     # remove everything before photo divider & remove images
     img = soup.find('img')
-    if img:
-        if divider: 
+    if img and divider: 
+        if cut_after:
             for tags in list(img.find_all_previous(string=True)):
+                tags.decompose()
+        else:
+            for tags in list(img.find_all_next(string=True)):
                 tags.decompose()
         img.decompose()
 
