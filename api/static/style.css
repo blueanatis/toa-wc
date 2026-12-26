@@ -57,6 +57,12 @@ h1 {
     margin: 0 0 0 0;
 }
 
+h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin: 0 0 0 0;
+}
+
 a {
     color: light-dark(var(--dark-purple), var(--beige));
     transition: all 0.3s ease-in-out 0s;
@@ -90,7 +96,7 @@ input[type='text']:focus::selection {
     position: fixed;
     bottom: 24px;
     left: 30px;
-    z-index: 1000px;
+    z-index: 100;
 }
 
 #ld-toggle input[type='checkbox'] {
@@ -142,6 +148,29 @@ form {
     border-radius: 8px;
     align-self: flex-start;
     transition: all 0.3s ease-in-out 0s;
+    position: relative;
+}
+
+/* watermark */
+#watermark {
+    position: absolute;
+    top: 28px;
+    right: 28px;
+    width: 72px;
+    z-index: 10;
+    transition: all 0.3s ease-in-out 0s;
+}
+
+#watermark img {
+    width: 100%;
+    height: auto;
+}
+
+#watermark:hover {
+    width: 78px;
+    top: 25px;
+    right: 25px;
+    cursor: pointer;
 }
 
 #text-input label {
@@ -318,7 +347,8 @@ input[type='text']:focus {
     justify-content: flex-end;
 }
 
-#submit-button {
+#submit-button,
+#about-close button {
     background-color: var(--light-red);
     border: 1px solid var(--light-red);
     color: var(--beige);
@@ -330,7 +360,12 @@ input[type='text']:focus {
     transition: all 0.3s ease-in-out 0s;
 }
 
-#submit-button:hover {
+#about-close button {
+    width: 36px;
+}
+
+#submit-button:hover,
+#about-close button:hover {
     background-color: var(--beige);
     color: var(--dark-purple);
 }
@@ -358,6 +393,7 @@ input[type='text']:focus {
 }
 
 #wc-div {
+    display: block;
     background-color: var(--light-red);
     color: var(--beige);
     padding: 4px 24px 4px 24px;
@@ -369,6 +405,7 @@ input[type='text']:focus {
 }
 
 table {
+    display: table;
     width: 100%;
     border-collapse: collapse;
     border-style: hidden;
@@ -399,4 +436,26 @@ th {
     font-size: 1rem;
     padding: 4px;
     text-transform: uppercase;
+}
+
+#about-div {
+    display: none;
+}
+
+#about-div p {
+    font-weight: 300;
+}
+
+#about-close {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--light-red);
+    margin-top: 24px;
+    margin-bottom: 24px;
 }

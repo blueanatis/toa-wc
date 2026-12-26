@@ -159,9 +159,6 @@ def get_posts(blog, tag, legacy=False, indent=False, divider=False,
 
         posts.extend(output['posts'])
 
-    with open('test.json', 'w') as f:
-        json.dump(posts, f, indent=4)
-
     # compile posts into dict
     return compile(posts=posts, blog=blog, legacy=legacy, indent=indent, 
                    divider=divider, starting_ask=starting_ask,

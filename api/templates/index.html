@@ -17,6 +17,11 @@
 
   <div class="columns">
     <form id="input-form">
+      
+      <div id="watermark">
+          <img src="../static/reddo-duck.png">
+      </div>
+
       <h1>word counter</h1>
       <div id="text-input">
         <label for="blog">username</label>
@@ -46,7 +51,11 @@
           <label for="filters">first interaction is an ask</label>
           <button type="button" class="accordion-in">( ? )</button>
           <div class="more-info">
-            check if first interaction is a default tumblr ask (<a href="https://www.tumblr.com/stormofembla/834395824294346752/staying-in-summer-wing-too-long-and-without-proper" target="_blank" rel="noopener noreferrer">example</a>) OR if title / first post contains link to a parent ask (<a href="https://www.tumblr.com/stormofembla/817708024457297921/what-it-spills-out-before-he-even-has-a?source=share" target="_blank" rel="noopener noreferrer">example</a>).
+            check if first interaction is a default tumblr ask (<a 
+            href="https://www.tumblr.com/stormofembla/834395824294346752/staying-in-summer-wing-too-long-and-without-proper" 
+            target="_blank" rel="noopener noreferrer">example</a>) OR if title / first post contains link to a parent ask (<a 
+            href="https://www.tumblr.com/stormofembla/817708024457297921/what-it-spills-out-before-he-even-has-a?source=share" 
+            target="_blank" rel="noopener noreferrer">example</a>).
           </div>
         </div>
         <div class="filter-row">
@@ -54,7 +63,9 @@
           <label for="filters">first post contains a photo divider</label>
           <button type="button" class="accordion-in">( ? )</button>
           <div class="more-info">
-            check if first interaction is an answered ask moved to a separate post with a photo divider (<a href="https://www.tumblr.com/hypoteinein/834957797927075840/fe18-spoilers-purifyingflash-sent-peter" target="_blank" rel="noopener noreferrer">example</a>).
+            check if first interaction is an answered ask moved to a separate post with a photo divider (<a 
+            href="https://www.tumblr.com/hypoteinein/834957797927075840/fe18-spoilers-purifyingflash-sent-peter" 
+            target="_blank" rel="noopener noreferrer">example</a>).
           </div>
         </div>
         <div class="filter-row">
@@ -62,7 +73,9 @@
           <label for="filters">thread has blockquote text</label>
           <button type="button" class="accordion-in">( ? )</button>
           <div class="more-info">
-            check if there is blockquoted text containing stat blocks, game results, etc. that should NOT be counted (<a href="https://www.tumblr.com/stormofembla/793396632707284992/a-dragon-mangled-and-rotting-flying-up-and?source=share" target="_blank" rel="noopener noreferrer">example</a>).
+            check if there is blockquoted text containing stat blocks, game results, etc. that should NOT be counted (<a 
+            href="https://www.tumblr.com/stormofembla/793396632707284992/a-dragon-mangled-and-rotting-flying-up-and?source=share" 
+            target="_blank" rel="noopener noreferrer">example</a>).
           </div>
         </div>
         <div class="filter-row">
@@ -80,9 +93,28 @@
 
     <div id="results-div">
 
+      <div id="about-div">
+        <div id="about-close">
+          <h1>about</h1>
+          <button id="close-button">X</button>
+        </div>
+
+        <p>
+          built by <a href="https://www.tumblr.com/blueanatis" target="_blank" rel="noopener noreferrer">blue</a>. 
+          duck icon by <a href="https://www.tumblr.com/princessmacedon" target="_blank" rel="noopener noreferrer">reddo</a>.
+        </p>
+
+        <hr>
+
+        <h2>v1.0</h2>
+        <p>released <b>26dec26</b>. <br> 
+          thank you to everyone from toa who supported initial testing prior to this rollout!</p>
+        
+      </div>
+
       <div id="wc-div">
         <p id="output-wc">total count:</p>
-        <p id="warning">your wc is close to 400: <a href="https://wordcounter.net/">manually count it here to check
+        <p id="warning">your wc is close to 400: <a href="https://wordcounter.net/" target="_blank" rel="noopener noreferrer">manually count it here to check
             before claiming.</a></p>
       </div>
 
@@ -109,6 +141,31 @@
   </div>
 
   <script>
+
+    /* open about */
+    const duck = document.getElementById('watermark');
+    const clButton = document.getElementById('close-button');
+    const abt = document.getElementById('about-div');
+    const table = document.getElementById('posts-div');
+    const wc = document.getElementById('wc-div');
+
+    duck.addEventListener('click', async function (e) {
+      abt.style.display = 'block';
+      table.style.display = 'none';
+      wc.style.display = 'none';
+    })
+
+    clButton.addEventListener('click', async function (e) {
+      abt.style.display = 'none';
+      table.style.display = 'table';
+      wc.style.display = 'block';
+    })
+
+  </script>
+
+  <script>
+
+    /* run form & api */
     document.getElementById('input-form').addEventListener('submit', async function (e) {
 
       e.preventDefault();
@@ -119,7 +176,7 @@
       const filters = Array.from(checks).map(cb => cb.value);
 
       const warning = document.getElementById('warning');
-      warning.classList.remove = 'hidden';
+      warning.style.display = 'none';
 
       const tbody = document.getElementById('output-posts');
       tbody.innerHTML = '';
@@ -149,8 +206,10 @@
           }
 
           if ((parseInt(`${data.wc}`, 10)) >= 375 && (parseInt(`${data.wc}`, 10)) <= 425) {
-            warning.classList.add = 'hidden';
+            warning.style.display = 'block';
           }
+
+          console.log(parseInt(`${data.wc}`, 10));
 
           for (const [k, v] of Object.entries(data.posts)) {
             const row = document.createElement('tr');
