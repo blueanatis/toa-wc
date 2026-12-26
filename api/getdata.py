@@ -57,7 +57,7 @@ def get_ask(post):
         # pull up post
         output = client.posts(blogname=ask_blog, filter='raw', id=ask_id)
 
-        if 'asking_name' in output:
+        if 'asking_name' in output['posts'][0]:
             return output
 
     return None
